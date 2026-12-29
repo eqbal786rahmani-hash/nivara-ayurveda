@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nivara Ayurveda — Therapy &amp; Restoration House</title>
+  <style>
+    :root {
+      --cream: #F6F1E7;
+      --forest: #1E3A2F;
+      --gold: #B6924C;
+      --ink: #232B27;
+      --green-tray: #2E6F4E;
+      --blue-tray: #2B5B78;
+      --border: #DDD4C4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      padding-bottom: 76px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 241, 231, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--forest);
+    }
+
+    .brand-main {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      line-height: 1;
+    }
+
+    .brand-sub {
+      font-size: 9.5px;
+      letter-spacing: 2.4px;
+      color: var(--gold);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .btn-pill {
+      background: var(--forest);
+      color: var(--cream);
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--forest);
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .hero {
+      padding: 48px 0 34px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .kicker {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--forest);
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.1;
+      margin-bottom: 14px;
+      max-width: 820px;
+    }
+
+    .hero-hi {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--forest);
+      margin-bottom: 10px;
+    }
+
+    .hero-copy {
+      max-width: 680px;
+      font-size: 15px;
+      color: #424C47;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--forest);
+      color: var(--cream);
+      text-decoration: none;
+      padding: 13px 26px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--gold);
+      color: var(--forest);
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      background: #FFFFFF;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 28px 0;
+    }
+
+    .step-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      padding: 18px;
+      border-radius: 6px;
+    }
+
+    .step-num {
+      font-size: 11px;
+      letter-spacing: 1.6px;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .section {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 30px;
+      margin-bottom: 18px;
+    }
+
+    .tray-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .tray-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px;
+    }
+
+    .tray-green { border-left: 5px solid var(--green-tray); }
+    .tray-blue { border-left: 5px solid var(--blue-tray); }
+
+    .badge {
+      display: inline-block;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .badge-green { background: var(--green-tray); }
+    .badge-blue { background: var(--blue-tray); }
+
+    .price-row {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--forest);
+    }
+
+    .booking-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--forest);
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--forest);
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #FAF7F0;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid var(--gold);
+      border-color: var(--gold);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      color: #424C47;
+      margin-bottom: 16px;
+    }
+
+    .check-row input {
+      width: auto;
+      margin-top: 3px;
+    }
+
+    .form-note {
+      font-size: 12.5px;
+      color: #55605A;
+      margin-top: 10px;
+    }
+
+    .error-msg {
+      color: #9B2C2C;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--gold);
+    }
+
+    .sticky-bar a {
+      text-align: center;
+      padding: 15px 10px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .bar-call {
+      background: var(--gold);
+      color: #FFFFFF;
+    }
+
+    .bar-book {
+      background: var(--forest);
+      color: var(--cream);
+    }
+
+    .wa-float {
+      position: fixed;
+      right: 16px;
+      bottom: 64px;
+      z-index: 31;
+      background: #25D366;
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 10px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    }
+
+    footer {
+      padding: 24px 0 12px;
+      font-size: 12.5px;
+      color: #55605A;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#">
+      <span class="brand-main">NIVARA</span>
+      <span class="brand-sub">AYURVEDA &bull; THERAPY HOUSE</span>
+    </a>
+    <a class="btn-pill" href="#slot-form">Book Visit</a>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="kicker">Step-Free Ground Floor &bull; Chapra &bull; Expanding Across India</p>
+      <h1>Quiet, standardized Ayurvedic therapy for your parents—identical in Chapra and Delhi.</h1>
+      <p class="hero-hi">Ghar ke badon ke liye shaant, hotel-grade Panchakarma care—Chapra se Delhi tak bilkul ek hi standard.</p>
+      <p class="hero-copy">
+        Dedicated ground-floor suites for Janu Basti (knee care) and Shirodhara (migraine &amp; calm).
+        Doctor-locked GMP oil batches, single-use hygiene, same-gender certified attendants, and instant WhatsApp session updates to family.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#slot-form">Request a Slot</a>
+        <a class="btn-outline" href="#protocols">View Protocols &amp; Tariff</a>
+      </div>
+    </section>
+
+    <section class="steps">
+      <div class="step-card">
+        <div class="step-num">01 &bull; CHECK-IN</div>
+        <h3>Mobile UID Profile</h3>
+        <p>Permanent family-linked ID (PK-xxxxxx) synced across branches so vitals and oil batch history never mix.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02 &bull; SCREENING</div>
+        <h3>BAMS Doctor Oil Lock</h3>
+        <p>Resident physician checks BP, pulse, and red flags before locking the exact GMP oil batch.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03 &bull; CARE &amp; UPDATE</div>
+        <h3>Tray Protocol + Family Alert</h3>
+        <p>Sealed pre-measured tray, preset warmer, fresh sheet, and instant WhatsApp update to son or daughter.</p>
+      </div>
+    </section>
+
+    <section class="section" id="protocols">
+      <h2>Two Signature Standardized Protocols</h2>
+      <div class="tray-grid">
+        <div class="tray-card tray-green">
+          <span class="badge badge-green">Green Tray &bull; Knee OA</span>
+          <h3>Janu Basti</h3>
+          <p>Warm GMP-tested Ksheerabala or Mahanarayan Taila pooled inside a leak-proof urad dal ring, followed by Dashamoola Nadi Swedana steam and covered rest.</p>
+          <div class="price-row">
+            <span>Single: &#8377;800</span>
+            <span>7-Day Course: &#8377;4,900</span>
+          </div>
+        </div>
+
+        <div class="tray-card tray-blue">
+          <span class="badge badge-blue">Blue Tray &bull; Migraine &amp; Calm</span>
+          <h3>Shirodhara</h3>
+          <p>Continuous lukewarm stream of Ksheerabala or Brahmi Taila from a fixed-notch brass patra (scheduled between acute migraine attacks), followed by gentle Champi.</p>
+          <div class="price-row">
+            <span>Single: &#8377;1,050</span>
+            <span>7-Day Course: &#8377;6,500</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="slot-form">
+      <h2>Request a Therapy Slot (WhatsApp Instant)</h2>
+      <form class="booking-box" id="nivaraBookingForm" novalidate>
+        <div class="form-grid">
+          <div>
+            <label for="guestName">Guest Name (Patient ka Naam) *</label>
+            <input type="text" id="guestName" placeholder="e.g., Rameshwar Prasad" required>
+          </div>
+          <div>
+            <label for="guestMobile">10-Digit Mobile Number (for UID) *</label>
+            <input type="tel" id="guestMobile" maxlength="10" placeholder="e.g., 9876543210" required>
+          </div>
+          <div>
+            <label for="guestGender">Gender (Same-Gender Attendant) *</label>
+            <select id="guestGender" required>
+              <option value="">Select gender</option>
+              <option value="Male">Male (Male Suite &amp; Attendant)</option>
+              <option value="Female">Female (Female Suite &amp; Attendant)</option>
+            </select>
+          </div>
+          <div>
+            <label for="trayChoice">Protocol Tray *</label>
+            <select id="trayChoice" required>
+              <option value="">Select protocol</option>
+              <option value="Green Tray — Janu Basti (7-Day Course: ₹4,900)">Green Tray — Janu Basti (7-Day: ₹4,900)</option>
+              <option value="Green Tray — Janu Basti (Single Session: ₹800)">Green Tray — Janu Basti (Single: ₹800)</option>
+              <option value="Blue Tray — Shirodhara (7-Day Course: ₹6,500)">Blue Tray — Shirodhara (7-Day: ₹6,500)</option>
+              <option value="Blue Tray — Shirodhara (Single Session: ₹1,050)">Blue Tray — Shirodhara (Single: ₹1,050)</option>
+            </select>
+          </div>
+          <div>
+            <label for="slotWindow">Preferred Shift Window</label>
+            <select id="slotWindow">
+              <option value="Morning (9:00 AM – 1:00 PM)">Morning (9:00 AM – 1:00 PM)</option>
+              <option value="Afternoon / Evening (2:30 PM – 6:30 PM)">Afternoon / Evening (2:30 PM – 6:30 PM)</option>
+            </select>
+          </div>
+          <div>
+            <label for="familyMobile">Family Update Number (Optional)</label>
+            <input type="tel" id="familyMobile" maxlength="10" placeholder="Son / Daughter WhatsApp (optional)">
+          </div>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="offerOptIn">
+          <span>Send optional post-course maintenance reminders and seasonal pass updates on WhatsApp (reply STOP anytime).</span>
+        </label>
+
+        <p class="error-msg" id="formError"></p>
+        <button type="submit" class="btn-primary">Send Slot Request on WhatsApp</button>
+        <p class="form-note">Final slot and oil protocol are confirmed after BAMS doctor vitals and red-flag screening (1:00 PM – 2:30 PM daily care reset).</p>
+      </form>
+    </section>
+
+    <footer>
+      <p><strong>Nivara Ayurveda — Therapy &amp; Restoration House</strong> | Open Mon–Sat: 8:30 AM – 7:00 PM (1:00 PM – 2:30 PM Care Reset)</p>
+      <p>Call / WhatsApp: +91-9525859001 | Ayurvedic consultations and procedures are provided strictly by registered BAMS physicians. Results vary by individual condition.</p>
+      <p>This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.</p>
+    </footer>
+  </main>
+
+  <a class="wa-float" id="waFloatLink" href="https://wa.me/919525859001" target="_blank" rel="noopener">WhatsApp</a>
+
+  <nav class="sticky-bar">
+    <a class="bar-call" href="tel:+919525859001">Call Now</a>
+    <a class="bar-book" href="#slot-form">Book Appointment</a>
+  </nav>
+
+  <script>
+    const CLINIC_WHATSAPP = "919525859001";
+
+    document.getElementById("waFloatLink").href =
+      "https://wa.me/" + CLINIC_WHATSAPP + "?text=" +
+      encodeURIComponent("Namaste Nivara Ayurveda, mujhe slot availability ke baare me jaankari chahiye.");
+
+    document.getElementById("nivaraBookingForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("guestName").value.trim();
+      const mobile = document.getElementById("guestMobile").value.replace(/\D/g, "");
+      const gender = document.getElementById("guestGender").value;
+      const tray = document.getElementById("trayChoice").value;
+      const windowSlot = document.getElementById("slotWindow").value;
+      const family = document.getElementById("familyMobile").value.replace(/\D/g, "");
+      const offerOptIn = document.getElementById("offerOptIn").checked ? "Yes" : "No";
+      const errorEl = document.getElementById("formError");
+
+      if (!name || mobile.length !== 10 || !gender || !tray) {
+        errorEl.textContent = "Kripya Guest Name, sahi 10-digit mobile number, Gender, aur Protocol Tray chunein.";
+        errorEl.style.display = "block";
+        return;
+      }
+
+      if (family && family.length !== 10) {
+        errorEl.textContent = "Family update number agar daal rahe hain to 10 digit ka sahi number likhein.";
+        errorEl.style.display = "block";
+        return;
+      }
+
+      errorEl.style.display = "none";
+
+      const lines = [
+        "Namaste Nivara Ayurveda (Chapra),",
+        "Naya Slot Request:",
+        "• Guest Name: " + name,
+        "• Mobile (UID Lookup): +91-" + mobile,
+        "• Gender Suite: " + gender,
+        "• Protocol: " + tray,
+        "• Preferred Window: " + windowSlot,
+        "• Family Care Update No.: " + (family ? "+91-" + family : "Not provided"),
+        "• Maintenance Offer Opt-In: " + offerOptIn
+      ];
+
+      const url = "https://wa.me/" + CLINIC_WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n"));
+      window.open(url, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
